@@ -1,0 +1,30 @@
+{
+  "name": "hello-prisma",
+  "version": "1.0.0",
+  "description": "This repository for Prisma and how to help with the SQL.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Esguardian12/Hello-Prisma.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Esguardian12/Hello-Prisma/issues"
+  },
+  "homepage": "https://github.com/Esguardian12/Hello-Prisma#readme",
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
+}
