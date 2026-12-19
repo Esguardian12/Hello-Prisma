@@ -77,6 +77,65 @@ main()
     process.exit(1);
   });
 
+// * Using Raw SQL for the main *
+// import { prisma } from "./lib/prisma.js";
+
+// async function main() {
+//   // 1. $executeRaw: Insert a temporary test user safely
+//   const testEmail = "rawtest@prisma.io";
+//   const initialName = "Raw SQL User";
+
+//   const insertedCount = await prisma.$executeRaw`
+//     INSERT INTO "User" (email, name)
+//     VALUES (${testEmail}, ${initialName})
+//     ON CONFLICT (email) DO NOTHING
+//   `;
+//   console.log("1. $executeRaw inserted rows:", insertedCount);
+
+//   // 2. $queryRaw: Read the user back with a parameterized SELECT
+//   const users = await prisma.$queryRaw`
+//     SELECT id, email, name
+//     FROM "User"
+//     WHERE email = ${testEmail}
+//   `;
+//   console.log("2. $queryRaw selected user:", users);
+
+//   // 3. $executeRaw: Update the user's name
+//   const updatedName = "Raw SQL Updated";
+//   const updatedCount = await prisma.$executeRaw`
+//     UPDATE "User"
+//     SET name = ${updatedName}
+//     WHERE email = ${testEmail}
+//   `;
+//   console.log("3. $executeRaw updated rows:", updatedCount);
+
+//   // 4. $queryRaw: Verify the updated row
+//   const updatedUsers = await prisma.$queryRaw`
+//     SELECT id, email, name
+//     FROM "User"
+//     WHERE email = ${testEmail}
+//   `;
+//   console.log("4. $queryRaw after update:", updatedUsers);
+
+//   // 5. $executeRaw: Clean up the test user so script.js can be re-run freely
+//   const deletedCount = await prisma.$executeRaw`
+//     DELETE FROM "User"
+//     WHERE email = ${testEmail}
+//   `;
+//   console.log("5. $executeRaw deleted rows:", deletedCount);
+// }
+
+// main()
+//   .then(async () => {
+//     await prisma.$disconnect();
+//   })
+//   .catch(async (e) => {
+//     console.error(e);
+//     await prisma.$disconnect();
+//     process.exit(1);
+//   });
+
+
 // * The other script.js are at the bottom for other versions of script.js files. *
 // import { prisma } from "./lib/prisma.js";
 
